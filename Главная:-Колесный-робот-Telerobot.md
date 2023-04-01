@@ -1,1 +1,1 @@
-Welcome to the telerobot wiki!
+[Развертывание ПО](https://www.google.com)
