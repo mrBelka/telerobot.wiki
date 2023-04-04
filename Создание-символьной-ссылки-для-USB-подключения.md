@@ -9,7 +9,7 @@ udevadm info -a /dev/ttyUSB0
 ```
 Необходимо найти параметры idProduct, idVendor, serial и заменить из в следующей строке
 ```
-SUBSYSTEMS=="usb", ATTR{idProduct}=="ea60", ATTR{idVendor}=="10c4",ATTRS{serial}=="0001",MODE="777", SYMLINK+="imu"
+SUBSYSTEMS=="usb", ACTION=="add", ATTRS{idProduct}=="ea60", ATTRS{idVendor}=="10c4",ATTRS{serial}=="0001",MODE="777", SYMLINK+="imu"
 ```
 Параметр MODE задает права доступа, а SYMLINK - имя порта.  
 Создать файл и добавить в него эту строку.
@@ -21,4 +21,4 @@ sudo nano usb-ports.rules
 sudo service udev reload
 sudo service udev restart
 ```
-Вытащить USB и вставить заново. Посмотреть при помощи `ls /dev` на новую ссылку.
+Вытащить USB и вставить заново. Посмотреть при помощи `ls -l /dev` на новую ссылку.
