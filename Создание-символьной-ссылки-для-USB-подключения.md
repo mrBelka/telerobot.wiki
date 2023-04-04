@@ -6,7 +6,7 @@ cd /etc/udev/rules.d/
 Ввести команду для получения параметров USB порта
 ```
 udevadm info -a /dev/ttyUSB0
-где /dev/ttyUSB0 - имя порта, к которому подключено устройство в данный момент
+где /dev/ttyUSB0 - имя порта, к которому подключено устройство в данный момент (можно узнать через `ls /dev`)
 ```
 Необходимо найти параметры idProduct, idVendor, serial и заменить из в следующей строке
 ```
@@ -22,4 +22,4 @@ sudo nano usb-ports.rules
 sudo service udev reload
 sudo service udev restart
 ```
-Вытащить USB и вставить заново
+Вытащить USB и вставить заново. Посмотреть при помощи `ls /dev` на новую ссылку.
