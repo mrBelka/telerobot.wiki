@@ -17,3 +17,8 @@ SUBSYSTEMS==”usb”, ATTR{idProduct}==”0042", ATTR{idVendor}==”2341", ATTR
 ```
 sudo nano usb-ports.rules
 ```
+Перезагрузить
+```
+sudo service udev reload
+sudo service udev restart
+```
